@@ -1027,6 +1027,12 @@
   
   
 
+  .scene.active { overflow-y: auto; justify-content: safe center; }
+  .scene > .glass-card { flex-shrink: 0; max-width: 100%; }
+  :focus-visible { outline: 3px solid #fff4d6; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .scene, .glass-card { transition-duration: .01s; transform: none; filter: none; }
+  }
 </style>
 </head>
 <body>
@@ -1121,7 +1127,7 @@
       <path fill="url(#hg)" d="M50 86 C50 86 12 62 12 34 C12 19 24 10 36 10 C44 10 49 15 50 20 C51 15 56 10 64 10 C76 10 88 19 88 34 C88 62 50 86 50 86 Z"/>
     </svg>
   </div>
-  <canvas id="bowCanvas"></canvas>
+  <canvas id="bowCanvas" role="button" tabindex="0" aria-label="Send the arrow to the heart" data-activate></canvas>
   <div class="s3-bottom">PULL &amp; RELEASE (OR TAP BOW)</div>
 </section>
 
@@ -1145,7 +1151,7 @@
     <div class="s5-heading">My Sweet<br>Rosgulla,</div>
     <div class="s5-tagline">and just like that, you make everything brighter ✨</div>
   </div>
-  <div class="s5-continue">tap anywhere to continue ✨</div>
+  <div class="s5-continue" role="button" tabindex="0" data-activate>tap anywhere to continue ✨</div>
 </section>
 
 <!-- SCENE 6: SWEET CAKE & WISH -->
@@ -1154,7 +1160,7 @@
     <div class="s6-title">First things first 🍮🎂</div>
     <div class="cake-stage">
       <div class="candle" id="cakeCandle">
-        <div class="flame" id="cakeFlame" onclick="blowCandle(event)"></div>
+        <div class="flame" role="button" tabindex="0" data-activate aria-label="Blow out the candle" id="cakeFlame" onclick="blowCandle(event)"></div>
       </div>
       <div class="cake-icing" id="cakeIcing"></div>
       <div class="cake-body">
@@ -1164,10 +1170,10 @@
       </div>
       <div class="cake-plate"></div>
     </div>
-    <div class="s6-status" id="s6Status">Serving something sweet for my Rosgulla...</div>
+    <div class="s6-status" role="status" id="s6Status">Serving something sweet for my Rosgulla...</div>
     <img src="assets/cat_heart.gif" id="cakeCatHeart" class="cake-cat-heart" alt="Cute Cat Heart" onerror="this.src='cat_heart.gif'">
     <div class="s6-big-msg" id="s6BigMsg">Stay the sweetest, Rosgulla! 💖</div>
-    <div class="s6-sub-tap" id="s6SubTap">Tap anywhere to continue ✨</div>
+    <div class="s6-sub-tap" role="button" tabindex="0" data-activate id="s6SubTap">Tap anywhere to continue ✨</div>
   </div>
 </section>
 
@@ -1178,23 +1184,23 @@
     <div class="s7-sub">5 balloons. Each one holds a reason you're loved. Pop them all ✨</div>
   </div>
   <div class="balloons-row">
-    <div class="balloon-wrap" onclick="popBalloon(0, this)" style="animation-delay: 0s;">
+    <div class="balloon-wrap" tabindex="0" role="button" aria-label="Pop balloon 1" data-activate onclick="popBalloon(0, this)" style="animation-delay: 0s;">
       <div class="balloon" style="background: radial-gradient(circle at 30% 30%, rgba(255,180,205,0.85), rgba(235,70,120,0.65));"></div>
       <div class="balloon-string"></div>
     </div>
-    <div class="balloon-wrap" onclick="popBalloon(1, this)" style="animation-delay: 0.35s;">
+    <div class="balloon-wrap" tabindex="0" role="button" aria-label="Pop balloon 2" data-activate onclick="popBalloon(1, this)" style="animation-delay: 0.35s;">
       <div class="balloon" style="background: radial-gradient(circle at 30% 30%, rgba(255,225,155,0.85), rgba(235,165,65,0.65));"></div>
       <div class="balloon-string"></div>
     </div>
-    <div class="balloon-wrap" onclick="popBalloon(2, this)" style="animation-delay: 0.7s;">
+    <div class="balloon-wrap" tabindex="0" role="button" aria-label="Pop balloon 3" data-activate onclick="popBalloon(2, this)" style="animation-delay: 0.7s;">
       <div class="balloon" style="background: radial-gradient(circle at 30% 30%, rgba(215,190,255,0.85), rgba(145,95,220,0.65));"></div>
       <div class="balloon-string"></div>
     </div>
-    <div class="balloon-wrap" onclick="popBalloon(3, this)" style="animation-delay: 0.2s;">
+    <div class="balloon-wrap" tabindex="0" role="button" aria-label="Pop balloon 4" data-activate onclick="popBalloon(3, this)" style="animation-delay: 0.2s;">
       <div class="balloon" style="background: radial-gradient(circle at 30% 30%, rgba(165,240,250,0.85), rgba(55,180,205,0.65));"></div>
       <div class="balloon-string"></div>
     </div>
-    <div class="balloon-wrap" onclick="popBalloon(4, this)" style="animation-delay: 0.55s;">
+    <div class="balloon-wrap" tabindex="0" role="button" aria-label="Pop balloon 5" data-activate onclick="popBalloon(4, this)" style="animation-delay: 0.55s;">
       <div class="balloon" style="background: radial-gradient(circle at 30% 30%, rgba(255,195,175,0.85), rgba(240,105,75,0.65));"></div>
       <div class="balloon-string"></div>
     </div>
@@ -1212,7 +1218,7 @@
     <div class="s8-title">One last thing, Rosgulla...</div>
     <div class="s8-sub">Ani wrote you a letter.</div>
   </div>
-  <div class="envelope-stage" id="envelopeStage" onclick="openLetter()">
+  <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" data-activate aria-label="Open your letter" onclick="openLetter()">
     <div class="envelope-box">
       <div class="env-flap-top"></div>
       <div class="wax-seal">R</div>
@@ -1463,6 +1469,11 @@ renderLoop();
 /* ============================================================================
    4. SCENE NAVIGATION CONTROLLER
    ============================================================================ */
+document.addEventListener('keydown', event => {
+  if (!event.target.matches('[data-activate]') || !['Enter', ' '].includes(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat) event.target.click();
+});
 function showScene(num) {
   document.querySelectorAll('.scene').forEach(sc => sc.classList.remove('active'));
   const target = document.getElementById('scene' + num);
@@ -1839,6 +1850,8 @@ let poppedCount = 0;
 function popBalloon(idx, el) {
   if (el.classList.contains('popped')) return;
   el.classList.add('popped');
+  el.tabIndex = -1;
+  el.setAttribute('aria-disabled', 'true');
   const rect = el.getBoundingClientRect();
   burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
 
@@ -1893,7 +1906,11 @@ function replayAll() {
   poppedCount = 0;
   document.getElementById('reasonsList').innerHTML = '';
   document.getElementById('s7Footer').classList.remove('show');
-  document.querySelectorAll('.balloon-wrap').forEach(b => b.classList.remove('popped'));
+  document.querySelectorAll('.balloon-wrap').forEach(balloon => {
+    balloon.classList.remove('popped');
+    balloon.tabIndex = 0;
+    balloon.removeAttribute('aria-disabled');
+  });
   letterOpened = false;
   document.getElementById('s8Header').style.display = 'block';
   document.getElementById('envelopeStage').style.display = 'flex';
